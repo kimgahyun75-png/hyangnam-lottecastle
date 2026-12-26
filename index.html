@@ -408,6 +408,21 @@ html.lb-open, html.lb-open body{overflow:hidden;}
   box-shadow:0 22px 60px rgba(0,0,0,.4);
 }
 @media (min-width:600px){ .form-card{padding:28px 26px 26px;} }
+.form-intro{
+  margin:0 0 20px; padding:14px 16px 15px;
+  border:1px solid var(--line); border-left:4px solid var(--gold);
+  border-radius:14px; background:var(--ivory);
+}
+.form-intro-lead{font-size:14px; font-weight:700; line-height:1.6; letter-spacing:-.01em; color:var(--navy);}
+.form-intro-list{margin-top:9px; display:grid; gap:4px;}
+.form-intro-list li{display:flex; align-items:flex-start; gap:7px; font-size:13px; line-height:1.55; color:#3a4558;}
+.form-intro-dot{flex:none; color:var(--gold-dark); font-weight:800;}
+.form-intro-list a{color:var(--navy); font-weight:800; text-decoration:underline; text-underline-offset:2px; white-space:nowrap;}
+@media (min-width:600px){
+  .form-intro{padding:16px 20px 17px;}
+  .form-intro-lead{font-size:14.5px;}
+  .form-intro-list li{font-size:13.5px;}
+}
 .field{margin-bottom:18px; min-width:0;}
 .fieldset{border:0; padding:0; min-width:0;}
 .field-label{display:flex; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:7px; padding:0; font-size:14px; font-weight:800; color:var(--navy); line-height:1.4;}
@@ -1177,6 +1192,15 @@ html.lb-open, html.lb-open body{overflow:hidden;}
     </header>
 
     <div class="form-card">
+      <div class="form-intro">
+        <p class="form-intro-lead">방문예약을 남겨 주시면 담당 김가현 팀장이 연락해 원하시는 날짜와 시간에 맞춰 모델하우스를 직접 안내해 드립니다.</p>
+        <ul class="form-intro-list">
+          <li><span class="form-intro-dot" aria-hidden="true">•</span><span>모델하우스 주소: 화성시 만세구 향남읍 하길리 374</span></li>
+          <li><span class="form-intro-dot" aria-hidden="true">•</span><span>담당: 김가현 팀장 <a href="tel:010-9297-4489">010-9297-4489</a></span></li>
+          <li><span class="form-intro-dot" aria-hidden="true">•</span><span>분양문의 대표번호: <a href="tel:1800-3022">1800-3022</a></span></li>
+        </ul>
+      </div>
+
       <!-- 구글 폼 직접 연동 (target=gf_hidden_iframe POST)
            entry.468650275  성함
            entry.394175456  연락처 (휴대폰 번호)
