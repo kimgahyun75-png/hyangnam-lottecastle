@@ -561,6 +561,11 @@ html.lb-open, html.lb-open body{overflow:hidden;}
   -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
   border-top:1px solid rgba(200,162,90,.5);
   box-shadow:0 -8px 26px rgba(15,30,54,.14);
+  transition:transform .28s ease, opacity .28s ease, visibility 0s linear 0s;
+}
+.cta-bar.is-hidden{
+  opacity:0; pointer-events:none; transform:translateY(100%);
+  visibility:hidden; transition:transform .28s ease, opacity .28s ease, visibility 0s linear .28s;
 }
 .cta-inner{max-width:960px; margin:0 auto; display:grid; grid-template-columns:1.14fr .86fr; gap:8px;}
 .cta-btn{
@@ -607,6 +612,7 @@ html.lb-open, html.lb-open body{overflow:hidden;}
   html{scroll-behavior:auto;}
   .reveal{opacity:1 !important; transform:none !important; transition:none !important;}
   .type-figure img.fade, .done-check{animation:none !important;}
+  .cta-bar{transition:none !important;}
 }
 </style>
 </head>
@@ -1596,6 +1602,30 @@ html.lb-open, html.lb-open body{overflow:hidden;}
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
+
+  /* =====================================================
+     하단 고정 CTA 바: 예약 섹션이 화면에 보이면 자동 숨김
+     ===================================================== */
+  var ctaBar = $('.cta-bar');
+  var reserveSection = $('#reserve');
+  if (ctaBar && reserveSection) {
+    if ('IntersectionObserver' in window) {
+      var ctaObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          ctaBar.classList.toggle('is-hidden', en.isIntersecting);
+        });
+      }, { threshold: 0 });
+      ctaObs.observe(reserveSection);
+    } else {
+      var syncCtaBar = function () {
+        var r = reserveSection.getBoundingClientRect();
+        ctaBar.classList.toggle('is-hidden', r.top < window.innerHeight && r.bottom > 0);
+      };
+      window.addEventListener('scroll', syncCtaBar, { passive: true });
+      window.addEventListener('resize', syncCtaBar);
+      syncCtaBar();
+    }
+  }
 
   /* =====================================================
      스크롤 등장 효과
