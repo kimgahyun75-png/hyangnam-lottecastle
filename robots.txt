@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kimgahyun75-png.github.io/hyangnam-lottecastle/sitemap.xml
